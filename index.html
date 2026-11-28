@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0e">
+  <meta name="description" content="Steal An Egg 로블록스 공개 서버에서 1인·2인 서버를 찾아보세요.">
+  <title>EGG FINDER — Steal An Egg</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Egg Finder 홈">
+        <span class="brand-mark">🥚</span>
+        <span>EGG<span class="brand-accent">FINDER</span></span>
+      </a>
+      <span class="game-pill"><span class="live-dot"></span> STEAL AN EGG</span>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow"><span></span> ROBLOX SERVER DISCOVERY</div>
+      <h1>Find your<br><span>quiet server.</span></h1>
+      <p class="hero-copy">사람이 적은 서버를 찾아 친구들과 편하게 플레이하세요.</p>
+      <a class="game-link" href="https://www.roblox.com/games/107778070777162/Steal-An-Egg" target="_blank" rel="noopener noreferrer">
+        <span>Steal An Egg 게임 페이지</span><span aria-hidden="true">↗</span>
+      </a>
+    </section>
+
+    <section class="finder panel">
+      <div class="section-heading">
+        <div>
+          <div class="section-kicker">SERVER SCANNER</div>
+          <h2>서버 찾기</h2>
+        </div>
+        <div class="status"><span class="live-dot"></span><span id="statusText">검색 대기 중</span></div>
+      </div>
+
+      <div class="filters">
+        <div class="filter-label">찾을 서버 인원</div>
+        <div class="segmented" role="group" aria-label="서버 인원 필터">
+          <button class="segment active" data-count="1" aria-pressed="true">1인 서버 <small>SOLO</small></button>
+          <button class="segment" data-count="2" aria-pressed="false">2인 서버 <small>DUO</small></button>
+        </div>
+        <div class="actions">
+          <button id="searchBtn" class="primary-btn"><span>⌕</span> 서버 검색하기</button>
+          <button id="refreshBtn" class="icon-btn" title="다시 검색" aria-label="다시 검색">↻</button>
+        </div>
+      </div>
+
+      <div class="results-head">
+        <div><span class="section-kicker">SEARCH RESULTS</span><h3>검색 결과 <span id="resultCount">0</span></h3></div>
+        <span class="sort-label">접속 인원 기준</span>
+      </div>
+      <div id="results" class="results">
+        <div class="empty-state">
+          <div class="empty-icon">⌕</div>
+          <strong>아직 검색한 서버가 없어요</strong>
+          <span>위 버튼을 눌러 공개 서버를 검색해 보세요.</span>
+        </div>
+      </div>
+      <button id="moreBtn" class="more-btn" hidden>다음 서버 목록 불러오기</button>
+      <p class="notice">서버 인원은 검색 순간의 정보입니다. 다른 플레이어가 입장하거나 서버가 종료되면 실제 인원과 달라질 수 있어요.</p>
+    </section>
+
+    <footer>
+      <span>EGG FINDER</span><span>비공식 팬 제작 도구 · Roblox와 제휴하지 않습니다.</span>
+    </footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
